@@ -1,0 +1,28 @@
+<nav class="nav">
+  <div class="container nav-row">
+    <a href="/" class="logo">
+      Справочник по таркову
+      <img src="/images/logo.png" alt="Логотип" />
+    </a>
+    <div class="auth-buttons">
+      {{#if isAuthenticated}}
+        <a href="/?auth=false">
+          <button class="auth-button">Выход</button>
+        </a>
+        <p>Добро пожаловать, {{user.name}}!</p>
+      {{else}}
+        <a href="/?auth=true">
+          <button class="auth-button">Вход</button>
+        </a>
+        <button class="auth-button">Регистрация</button>
+      {{/if}}
+    </div>
+    <ul class="nav-list">
+      <li><a href="/ammo" class="nav-list__link">Патроны</a></li>
+      <li><a href="/weapon-builds" class="nav-list__link">Сборки</a></li>
+      <li><a href="/quests" class="nav-list__link">Квесты</a></li>
+      <li><a href="/feedback" class="nav-list__link">Обратная связь</a></li>
+      <li><a href="/markdown" class="nav-list__link">Markdown</a></li>
+    </ul>
+  </div>
+</nav>

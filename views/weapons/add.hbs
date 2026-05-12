@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="keywords" content="портфолио, HTML, лабораторная работа, веб, frontend" />
+    <meta name="description" content="2 лаба по вебу 5 сем" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{{this.title}}</title>
+    <link rel="stylesheet" href="/css/main.css" />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Poppins:wght@400;600;700&display=swap" rel="stylesheet" />
+    <script type="module" src="/js/HighlightActiveNav.js"></script>
+    <script type="module" src="/js/LoadTime.js"></script>
+  </head>
+
+<div class="container">
+  <h1>Добавить оружие</h1>
+  <form action="/weapons" method="POST">
+    <div>
+      <label>Название</label>
+      <input type="text" name="name" required>
+    </div>
+    <div>
+      <label>Тип</label>
+      <input type="text" name="type" required>
+    </div>
+    <div>
+      <label>Калибр</label>
+      <input type="text" name="caliber" required>
+    </div>
+    <div>
+      <label>URL изображения</label>
+      <input type="url" name="imageUrl">
+    </div>
+    <div>
+      <label>Вес (кг)</label>
+      <input type="number" step="any" name="weight">
+    </div>
+    <div>
+      <label>Отдача вертикальная</label>
+      <input type="number" name="recoilVert">
+    </div>
+    <div>
+      <label>Отдача горизонтальная</label>
+      <input type="number" name="recoilHor">
+    </div>
+    <div>
+      <label>Эргономика</label>
+      <input type="number" name="ergonomics">
+    </div>
+    <button type="submit">Сохранить</button>
+    <a href="/weapons/admin">Отмена</a>
+  </form>
+</div>

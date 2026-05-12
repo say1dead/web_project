@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>{{title}}</title>
+  <link rel="stylesheet" href="/css/main.css">
+</head>
+<body>
+  {{> nav}}
+  {{> header}}
+  <main class="container">
+    <h1>Управление новостями</h1>
+    <ul>
+      {{#each news}}
+        <li>
+          <h3>{{this.title}}</h3>
+          <p>{{this.content}}</p>
+          <a href="/news/{{this.id}}/edit">Редактировать</a>
+          <form action="/news/{{this.id}}?_method=DELETE" method="POST">
+            <button type="submit">Удалить</button>
+          </form>
+        </li>
+      {{/each}}
+    </ul>
+  </main>
+  {{> footer}}
+</body>
+</html>

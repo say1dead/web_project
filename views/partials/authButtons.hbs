@@ -1,0 +1,13 @@
+<div class="auth-buttons">
+  {{#if isAuthenticated}}
+    <a href="/?auth=false">
+      <button class="auth-button">Выход</button>
+    </a>
+    <p>Добро пожаловать, {{user.name}}!</p>
+  {{else}}
+    <a href="/?auth=true">
+      <button class="auth-button">Вход</button>
+    </a>
+    <button class="auth-button">Регистрация</button>
+  {{/if}}
+</div>

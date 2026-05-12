@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>{{title}}</title>
+  <link rel="stylesheet" href="/css/main.css">
+</head>
+<body>
+  {{> nav}}
+  {{> header}}
+
+  <main>
+    <section class="container">
+
+      <ul class="maps">
+        {{#each users}}
+          <li class="map">
+            <article>
+              <h3>{{this.email}}</h3>
+
+              {{#if this.avatarUrl}}
+                <img src="{{this.avatarUrl}}" alt="{{this.email}}">
+              {{else}}
+                <img src="/images/default-avatar.png" alt="no avatar">
+              {{/if}}
+
+              <p><strong>Имя:</strong> {{this.name}}</p>
+              <p><strong>Роль:</strong> {{this.role}}</p>
+
+              <div class="map-actions">
+                <a href="/users/edit/{{this.id}}">Редактировать</a>
+
+                <form action="/users/delete/{{this.id}}" method="POST">
+                  <button
+                    type="submit"
+                    onclick="return confirm('Удалить пользователя?')"
+                  >
+                    Удалить
+                  </button>
+                </form>
+              </div>
+            </article>
+          </li>
+        {{/each}}
+      </ul>
+
+      {{#unless users.length}}
+        <p>Пользователей пока нет</p>
+      {{/unless}}
+
+    </section>
+  </main>
+
+  {{> footer}}
+</body>
+</html>

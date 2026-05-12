@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>{{title}}</title>
+  <link rel="stylesheet" href="/css/main.css">
+</head>
+<body>
+  {{> nav}}
+  {{> header}}
+  <main class="container">
+    <h1>Добавить квест</h1>
+    <form action="/quests" method="POST">
+      <div>
+        <label>Трейдер</label>
+        <input type="text" name="trader" required>
+      </div>
+      <div>
+        <label>Название</label>
+        <input type="text" name="name" required>
+      </div>
+      <div>
+        <label>Цель</label>
+        <textarea name="objective" rows="3" required></textarea>
+      </div>
+      <div>
+        <label>Требования</label>
+        <textarea name="requirements" rows="2"></textarea>
+      </div>
+      <div>
+        <label>Награды</label>
+        <textarea name="rewards" rows="2"></textarea>
+      </div>
+      <div>
+        <label>Карта</label>
+        <select name="mapId">
+          <option value="">Не выбрано</option>
+          {{#each maps}}
+            <option value="{{this.id}}">{{this.name}}</option>
+          {{/each}}
+        </select>
+      </div>
+      <div>
+        <label>URL изображения</label>
+        <input type="url" name="imageUrl">
+      </div>
+      <button type="submit">Сохранить</button>
+      <a href="/quests/manage">Отмена</a>
+    </form>
+  </main>
+  {{> footer}}
+</body>
+</html>

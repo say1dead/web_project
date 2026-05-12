@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>{{title}}</title>
+  <link rel="stylesheet" href="/css/main.css">
+</head>
+<body>
+  {{> nav}}
+  {{> header}}
+  <main class="container">
+    <h1>Редактировать квест</h1>
+    <form action="/quests/{{quest.id}}?_method=PATCH" method="POST">
+      <div>
+        <label>Трейдер</label>
+        <input type="text" name="trader" value="{{quest.trader}}" required>
+      </div>
+      <div>
+        <label>Название</label>
+        <input type="text" name="name" value="{{quest.name}}" required>
+      </div>
+      <div>
+        <label>Цель</label>
+        <textarea name="objective" rows="3" required>{{quest.objective}}</textarea>
+      </div>
+      <div>
+        <label>Требования</label>
+        <textarea name="requirements" rows="2">{{quest.requirements}}</textarea>
+      </div>
+      <div>
+        <label>Награды</label>
+        <textarea name="rewards" rows="2">{{quest.rewards}}</textarea>
+      </div>
+      <div>
+        <label>Карта</label>
+        <select name="mapId">
+          <option value="">— Без карты —</option>
+          {{#each maps}}
+            <option value="{{this.id}}" {{#if (eq this.id ../quest.mapId)}}selected{{/if}}>{{this.name}}</option>
+          {{/each}}
+        </select>
+      </div>
+      <div>
+        <label>URL изображения</label>
+        <input type="url" name="imageUrl" value="{{quest.imageUrl}}">
+      </div>
+      <button type="submit">Обновить</button>
+      <a href="/quests/admin">Отмена</a>
+    </form>
+  </main>
+  {{> footer}}
+</body>
+</html>

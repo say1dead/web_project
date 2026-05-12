@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>{{title}}</title>
+  <link rel="stylesheet" href="/css/main.css">
+</head>
+<body>
+  {{> nav}}
+  {{> header}}
+  <main class="container">
+    <h1>Добавить новость</h1>
+    <form action="/news" method="POST">
+      <div>
+        <label>Заголовок</label>
+        <input type="text" name="title" required>
+      </div>
+      <div>
+        <label>Содержание</label>
+        <textarea name="content" rows="5" required></textarea>
+      </div>
+      <div>
+        <label>URL изображения</label>
+        <input type="url" name="imageUrl">
+      </div>
+      <button type="submit">Сохранить</button>
+      <a href="/news">Отмена</a>
+    </form>
+  </main>
+  {{> footer}}
+</body>
+</html>

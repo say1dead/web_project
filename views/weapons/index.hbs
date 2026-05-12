@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>{{title}}</title>
+  <link rel="stylesheet" href="/css/main.css">
+</head>
+<body>
+  {{> nav}}
+  {{> header}}
+  <main class="container">
+    <h1>Управление оружием</h1>
+    <a href="/weapons/add" class="btn">Добавить оружие</a>
+    <ul>
+      {{#each weapons}}
+        <li>
+          <strong>{{this.name}}</strong> ({{this.type}}, калибр: {{this.caliber}})
+          <div>
+            <a href="/weapons/{{this.id}}/edit">Редактировать</a>
+            <form action="/weapons/{{this.id}}?_method=DELETE" method="POST" style="display:inline;">
+              <button type="submit">Удалить</button>
+            </form>
+          </div>
+        </li>
+      {{/each}}
+    </ul>
+  </main>
+  {{> footer}}
+</body>
+</html>

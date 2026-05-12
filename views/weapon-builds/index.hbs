@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>{{title}}</title>
+  <link rel="stylesheet" href="/css/main.css">
+</head>
+<body>
+  {{> nav}}
+  {{> header}}
+  <main class="container">
+    <h1>Управление сборками оружия</h1>
+    <a href="/weapon-builds/add" class="btn">Добавить сборку</a>
+    <ul>
+      {{#each builds}}
+        <li>
+          <strong>{{this.name}}</strong> (оружие: {{this.weapon.name}}, автор: {{this.author.name}})
+          <p>{{this.description}}</p>
+          <div>
+            <a href="/weapon-builds/{{this.id}}/edit">Редактировать</a>
+            <form action="/weapon-builds/{{this.id}}?_method=DELETE" method="POST" style="display:inline;">
+              <button type="submit">Удалить</button>
+            </form>
+          </div>
+        </li>
+      {{/each}}
+    </ul>
+  </main>
+  {{> footer}}
+</body>
+</html>

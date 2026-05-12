@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="keywords"
+      content="портфолио, HTML, лабораторная работа, веб, frontend"
+    />
+    <meta name="description" content="2 лаба по вебу 5 сем" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Обратная связь</title>
+    <link rel="stylesheet" href="../css/main.css" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Poppins:wght@400;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <script type="module" src="../js/HighlightActiveNav.js"></script>
+    <script type="module" src="../js/LoadTime.js"></script>
+    <script type="module" src="../js/Form.js"></script>
+  </head>
+
+  <body>
+    <nav class="nav">
+      <div class="container nav-row">
+        <a href="/" class="logo">
+          Справочник по таркову
+          <img src="../images/logo.png" alt="Логотип" />
+        </a>
+        <ul class="nav-list">
+          <li><a href="./ammo.html" class="nav-list__link">Патроны</a></li>
+          <li><a href="./moding.html" class="nav-list__link">Сборки</a></li>
+          <li><a href="./quests.html" class="nav-list__link">Квесты</a></li>
+          <li>
+            <a href="./feedback.html" class="nav-list__link">Обратная связь</a>
+          </li>
+          <li><a href="./markdown.html" class="nav-list__link">Markdown</a></li>
+        </ul>
+      </div>
+    </nav>
+
+    <main class="section">
+      <section class="container">
+        <h2 class="title-1">Почта</h2>
+        <center>
+          <p>
+            <a href="mailto:kochurov.ko4urov@yandex.ru"
+              >kochurov.ko4urov@yandex.ru</a
+            >
+          </p>
+        </center>
+
+        <h2 class="title-1">Telegram</h2>
+        <center>
+          <p><a href="tg://resolve?domain=ethereumdmn">ethereumdmn</a></p>
+        </center>
+      </section>
+      <div class="container">
+        <div class="form-comment">
+          <h2 class="form-comment-header">Оставить комментарий</h2>
+          <form id="comment-form" class="comment-form">
+            <div class="form-group">
+              <label for="nameC">Имя:</label>
+              <input
+                type="text"
+                name="nameC"
+                id="nameC"
+                placeholder="Введите имя"
+                required
+                pattern="[A-Za-zА-Яа-яЁё]{2,}"
+                title="Имя должно содержать только буквы (минимум 2 символа)"
+              />
+            </div>
+            <div class="form-group">
+              <label for="surname">Фамилия:</label>
+              <input
+                type="text"
+                name="surname"
+                id="surname"
+                placeholder="Введите фамилию"
+                required
+                pattern="[A-Za-zА-Яа-яЁё]{2,}"
+                title="Фамилия должна содержать только буквы (минимум 2 символа)"
+              />
+            </div>
+            <div class="form-group">
+              <label for="email">Email:</label>
+              <input
+                type="email"
+                name="email"
+                id="email"
+                placeholder="Введите email"
+                required
+                title="Введите корректный email (например, example@mail.com)"
+              />
+            </div>
+            <div class="form-group">
+              <label for="comment">Комментарий:</label>
+              <input
+                type="text"
+                name="comment-text"
+                id="comment"
+                placeholder="Введите комментарий"
+                required
+                pattern=".{5,}"
+                title="Комментарий должен быть больше 5 символов"
+              />
+            </div>
+            <div class="comment-form_buttons">
+              <button type="submit" class="btn btn-primary" id="submit-button">
+                Создать комментарий
+              </button>
+              <button type="button" class="btn btn-primary" id="load-button">
+                Загрузить комментарии
+              </button>
+              <button class="btn btn-primary" id="clear-local-storage-btn">
+                Очистить local storage
+              </button>
+            </div>
+          </form>
+        </div>
+
+        <template id="comment-template">
+          <div class="comment">
+            <h3 class="comment__name"></h3>
+            <p class="comment__email">Email: <a href="#"></a></p>
+            <p class="comment__text"></p>
+            <div class="comment__buttons">
+              <button class="comment__edit-btn btn btn-primary">
+                Изменить
+              </button>
+              <button class="comment__delete-btn btn btn-primary">
+                Удалить
+              </button>
+            </div>
+          </div>
+        </template>
+
+        <div class="comments-container">
+          <div
+            id="toast-container"
+            class="fixed top-20 right-0 p-4 space-y-2 z-50"
+          ></div>
+        </div>
+      </div>
+    </main>
+
+    <footer class="footer">
+      <div class="container footer__wrapper">
+        <ul class="social">
+          <li>
+            <a href="https://vk.com/ethereum_dmn" target="_blank"
+              ><img src="../images/vk.svg" alt="VK"
+            /></a>
+          </li>
+          <li>
+            <a href="https://t.me/ethereumdmn" target="_blank"
+              ><img src="../images/tg.svg" alt="Telegram"
+            /></a>
+          </li>
+          <li>
+            <a href="https://github.com/say1dead" target="_blank"
+              ><img src="../images/gitHub.svg" alt="GitHub"
+            /></a>
+          </li>
+        </ul>
+        <p class="copyright">© 2025 by Kochurov Sergey</p>
+      </div>
+    </footer>
+  </body>
+</html>
+

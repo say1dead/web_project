@@ -1,0 +1,13 @@
+<section id="news" class="container">
+  <h2 class="title-1">{{newsTitle}}</h2>
+  <ul class="news">
+    {{#each news}}
+      <li class="news-element">
+        <article>
+          <h3 class="news-element__title">{{this.title}}</h3>
+          <p>{{this.description}}</p>
+        </article>
+      </li>
+    {{/each}}
+  </ul>
+</section>

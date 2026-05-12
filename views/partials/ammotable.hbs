@@ -1,0 +1,37 @@
+<main class="section container">
+  {{#if calibers.length}}
+      <div class="caliber-selector">
+        {{#each calibers}}
+          <button onclick="showAmmo('{{this.id}}')">{{this.name}}</button>
+        {{/each}}
+        <button onclick="showAllAmmo()">Все</button>
+      </div>
+
+      <div class="ammo-table-container">
+        {{#each calibers}}
+          <table id="{{this.id}}" class="ammo-table" style="display: none">
+            <thead>
+              <tr>
+                <th onclick="sortTable('{{this.id}}', 1)">Патрон</th>
+                <th onclick="sortTable('{{this.id}}', 2)">Урон</th>
+                <th onclick="sortTable('{{this.id}}', 3)">Проникновение</th>
+                <th onclick="sortTable('{{this.id}}', 4)">Скорость</th>
+              </tr>
+            </thead>
+            <tbody>
+              {{#each this.ammo}}
+                <tr>
+                  <td class="ammo-name">{{this.name}}</td>
+                  <td>{{this.damage}}</td>
+                  <td>{{this.penetration}}</td>
+                  <td>{{this.speed}}</td>
+                </tr>
+              {{/each}}
+            </tbody>
+          </table>
+        {{/each}}
+      </div>
+  {{else}}
+      <p>Нет данных о патронах. Добавьте первый патрон через <a href="/ammo/add">форму</a>.</p>
+  {{/if}}
+    </main>

@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>{{title}}</title>
+  <link rel="stylesheet" href="/css/main.css">
+</head>
+<body>
+  {{> nav}}
+  {{> header}}
+  <main>
+    <section class="container">
+      <ul class="maps">
+        {{#each maps}}
+          <li class="map">
+            <article>
+              <h3>{{this.name}}</h3>
+              <img src="{{this.imageUrl}}" alt="{{this.name}}">
+              <div class="map-actions">
+                <a href="/maps/{{this.id}}/edit">Редактировать</a>
+                <form action="/maps/{{this.id}}?_method=DELETE" method="POST">
+                  <button type="submit">Удалить</button>
+                </form>
+              </div>
+            </article>
+          </li>
+        {{/each}}
+      </ul>
+    </section>
+  </main>
+  {{> footer}}
+</body>
+</html>

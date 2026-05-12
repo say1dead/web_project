@@ -1,0 +1,126 @@
+generator client {
+  provider               = "prisma-client"
+  output                 = "../generated/prisma"
+  generatedFileExtension = "ts"
+  importFileExtension    = "js"
+  moduleFormat           = "cjs"
+}
+
+generator erd {
+  provider = "prisma-erd-generator"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model User {
+  id           String        @id @default(uuid())
+  email        String        @unique
+  passwordHash String?
+  name         String?
+  avatarUrl    String?
+  role         String        @default("user")
+  createdAt    DateTime      @default(now())
+  updatedAt    DateTime      @updatedAt
+  news         News[]
+  weaponBuilds WeaponBuild[]
+
+  @@map("users")
+}
+
+model Map {
+  id          String   @id @default(uuid())
+  name        String   @unique
+  description String?
+  imageUrl    String?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+  quests      Quest[]
+
+  @@map("maps")
+}
+
+model Ammo {
+  id           String   @id @default(uuid())
+  caliber      String
+  name         String
+  damage       Int
+  penetration  Int
+  armorDamage  Int
+  accuracy     Float?
+  recoil       Float?
+  initialSpeed Int?
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  @@unique([caliber, name])
+  @@map("ammo")
+}
+
+model Weapon {
+  id           String        @id @default(uuid())
+  name         String        @unique
+  type         String
+  caliber      String
+  imageUrl     String?
+  createdAt    DateTime      @default(now())
+  updatedAt    DateTime      @updatedAt
+  weaponBuilds WeaponBuild[]
+  weight       Float?
+  recoilVert   Int?
+  recoilHor    Int?
+  ergonomics   Int?
+
+  @@map("weapons")
+}
+
+model WeaponBuild {
+  id             String   @id @default(uuid())
+  name           String
+  description    String?
+  ergonomics     Int?
+  recoil         Int?
+  sightingRange  Int?
+  muzzleVelocity Int?
+  partsJson      Json?
+  weaponId       String
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+  authorId       String
+  author         User     @relation(fields: [authorId], references: [id])
+  weapon         Weapon   @relation(fields: [weaponId], references: [id])
+
+  @@map("weapon_builds")
+}
+
+model Quest {
+  id           String   @id @default(uuid())
+  trader       String
+  name         String
+  objective    String
+  requirements String?
+  rewards      String?
+  mapId        String?
+  imageUrl     String?
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+  map          Map?     @relation(fields: [mapId], references: [id])
+
+  @@unique([trader, name])
+  @@map("quests")
+}
+
+model News {
+  id          String    @id @default(uuid())
+  title       String
+  content     String
+  imageUrl    String?
+  publishedAt DateTime?
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+  authorId    String
+  author      User      @relation(fields: [authorId], references: [id])
+
+  @@map("news")
+}

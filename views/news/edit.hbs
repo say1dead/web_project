@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="keywords" content="портфолио, HTML, лабораторная работа, веб, frontend" />
+    <meta name="description" content="2 лаба по вебу 5 сем" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{{this.title}}</title>
+    <link rel="stylesheet" href="/css/main.css" />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Poppins:wght@400;600;700&display=swap" rel="stylesheet" />
+    <script type="module" src="/js/HighlightActiveNav.js"></script>
+    <script type="module" src="/js/LoadTime.js"></script>
+  </head>
+  
+  <div class="container">
+  <h1>Редактировать новость</h1>
+  <form action="/news/{{news.id}}?_method=PATCH" method="POST">
+    <div>
+      <label>Заголовок</label>
+      <input type="text" name="title" value="{{news.title}}" required>
+    </div>
+    <div>
+      <label>Содержание</label>
+      <textarea name="content" rows="6" required>{{news.content}}</textarea>
+    </div>
+    <div>
+      <label>URL изображения</label>
+      <input type="url" name="imageUrl" value="{{news.imageUrl}}">
+    </div>
+    <div>
+      <label>Дата публикации</label>
+      <input type="datetime-local" name="publishedAt" value="{{news.publishedAt}}">
+    </div>
+    <div>
+      <label>ID автора</label>
+      <input type="text" name="authorId" value="{{news.authorId}}" required>
+    </div>
+    <button type="submit">Обновить</button>
+    <a href="/news">Отмена</a>
+  </form>
+</div>

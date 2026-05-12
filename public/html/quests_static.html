@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="keywords"
+      content="портфолио, HTML, лабораторная работа, веб, frontend"
+    />
+    <meta name="description" content="2 лаба по вебу 5 сем" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Квесты</title>
+    <link rel="stylesheet" href="../css/main.css" />
+    <link rel="stylesheet" href="../css/modalwindow.css" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Poppins:wght@400;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <script type="module" src="../js/HighlightActiveNav.js"></script>
+    <script type="module" src="../js/LoadTime.js"></script>
+    <script src="../js/Photo.js"></script>
+  </head>
+
+  <body>
+    <nav class="nav">
+      <div class="container nav-row">
+        <a href="../index.html" class="logo">
+          Справочник по таркову
+          <img src="../images/logo.png" alt="Логотип" />
+        </a>
+        <ul class="nav-list">
+          <li><a href="./ammo.html" class="nav-list__link">Патроны</a></li>
+          <li><a href="./moding.html" class="nav-list__link">Сборки</a></li>
+          <li><a href="./quests.html" class="nav-list__link">Квесты</a></li>
+          <li>
+            <a href="./feedback.html" class="nav-list__link">Обратная связь</a>
+          </li>
+          <li><a href="./markdown.html" class="nav-list__link">Markdown</a></li>
+        </ul>
+      </div>
+    </nav>
+
+    <main class="section">
+      <div class="container">
+        <div class="gallery">
+          <div class="gallery-item" onclick="openModal(1, 'quests')">
+            <p class="gallery-item__title">Ice cream cones</p>
+            <img src="../images/quests/image1_1.jpg" alt="Изображение 1" />
+          </div>
+          <div class="gallery-item" onclick="openModal(2, 'quests')">
+            <p class="gallery-item__title">BP depot</p>
+            <img src="../images/quests/image2_1.webp" alt="Изображение 2" />
+          </div>
+          <div class="gallery-item" onclick="openModal(3, 'quests')">
+            <p class="gallery-item__title">No place for renegades</p>
+            <img src="../images/quests/image3_1.jpg" alt="Изображение 3" />
+          </div>
+          <div class="gallery-item" onclick="openModal(4, 'quests')">
+            <p class="gallery-item__title">Grenadier</p>
+            <img src="../images/quests/image4_1.webp" alt="Изображение 4" />
+          </div>
+          <div class="gallery-item" onclick="openModal(5, 'quests')">
+            <p class="gallery-item__title">Special order</p>
+            <img src="../images/quests/image5_1.png" alt="Изображение 5" />
+          </div>
+        </div>
+
+        <div id="modal" class="modal" onclick="closeModal()">
+          <img id="modal-image" src="" alt="Модальное изображение" />
+        </div>
+      </div>
+    </main>
+
+    <footer class="footer">
+      <div class="container footer__wrapper">
+        <ul class="social">
+          <li>
+            <a href="https://vk.com/ethereum_dmn" target="_blank"
+              ><img src="../images/vk.svg" alt="VK"
+            /></a>
+          </li>
+          <li>
+            <a href="https://t.me/ethereumdmn" target="_blank"
+              ><img src="../images/tg.svg" alt="Telegram"
+            /></a>
+          </li>
+          <li>
+            <a href="https://github.com/say1dead" target="_blank"
+              ><img src="../images/gitHub.svg" alt="GitHub"
+            /></a>
+          </li>
+        </ul>
+        <p class="copyright">© 2025 by Kochurov Sergey</p>
+      </div>
+    </footer>
+  </body>
+</html>

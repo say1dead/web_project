@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>{{title}}</title>
+  <link rel="stylesheet" href="/css/main.css">
+</head>
+<body>
+  {{> nav}}
+  {{> header}}
+  <main class="container">
+    <h1>Добавить пользователя</h1>
+    <form action="/users" method="POST">
+      <div>
+        <label>Email</label>
+        <input type="email" name="email" required>
+      </div>
+
+      <div>
+        <label>Пароль</label>
+        <input type="password" name="password">
+      </div>
+
+      <div>
+        <label>Имя</label>
+        <input type="text" name="name">
+      </div>
+
+      <div>
+        <label>URL аватара</label>
+        <input type="url" name="avatarUrl">
+      </div>
+
+      <div>
+        <label>Роль</label>
+        <select name="role">
+          <option value="user">user</option>
+          <option value="admin">admin</option>
+        </select>
+      </div>
+
+      <button type="submit">Сохранить</button>
+      <a href="/users">Отмена</a>
+    </form>
+  </main>
+  {{> footer}}
+</body>
+</html> 

@@ -1,0 +1,15 @@
+<section id="maps" class="container">
+  <h2 class="title-1">{{mapsTitle}}</h2>
+  <ul class="maps">
+    {{#each maps}}
+      <li class="map">
+        <article>
+          <h3 class="map__title">{{this.name}}</h3>
+          <img src="{{this.imageUrl}}" alt="Карта {{this.name}}" />
+        </article>
+      </li>
+    {{else}}
+      <li>Нет карт.</li>
+    {{/each}}
+  </ul>
+</section>

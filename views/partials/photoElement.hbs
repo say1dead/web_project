@@ -1,0 +1,29 @@
+<main class="section">
+  <div class="container">
+    <div class="gallery">
+      {{#each items}}
+        <article
+          class="gallery-item"
+          onclick="openModal('{{this.image}}', '{{this.title}}')"
+        >
+          <img
+            src="{{this.image}}"
+            alt="{{this.title}}"
+            class="gallery-item__img"
+          />
+          <div class="gallery-item__content">
+            <p class="gallery-item__title">{{this.title}}</p>
+
+            {{#if this.description}}
+              <p class="gallery-item__description">{{this.description}}</p>
+            {{/if}}
+          </div>
+        </article>
+      {{/each}}
+    </div>
+
+    <div id="modal" class="modal" onclick="closeModal()">
+      <img id="modal-image" src="" alt="Модальное изображение" />
+    </div>
+  </div>
+</main>

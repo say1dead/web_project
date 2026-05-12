@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="keywords" content="портфолио, HTML, лабораторная работа, веб, frontend" />
+    <meta name="description" content="2 лаба по вебу 5 сем" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{{this.title}}</title>
+    <link rel="stylesheet" href="/css/main.css" />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Poppins:wght@400;600;700&display=swap" rel="stylesheet" />
+    <script type="module" src="/js/HighlightActiveNav.js"></script>
+    <script type="module" src="/js/LoadTime.js"></script>
+  </head>
+
+<div class="container">
+  <h1>Добавить сборку</h1>
+  <form action="/weapon-builds" method="POST">
+    <div>
+      <label>Название сборки</label>
+      <input type="text" name="name" required>
+    </div>
+    <div>
+      <label>Описание</label>
+      <textarea name="description"></textarea>
+    </div>
+    <div>
+      <label>Эргономика</label>
+      <input type="number" name="ergonomics">
+    </div>
+    <div>
+      <label>Отдача (общая)</label>
+      <input type="number" name="recoil">
+    </div>
+    <div>
+      <label>Дальность прицеливания</label>
+      <input type="number" name="sightingRange">
+    </div>
+    <div>
+      <label>Дульная скорость</label>
+      <input type="number" name="muzzleVelocity">
+    </div>
+    <div>
+      <label>Оружие</label>
+      <select name="weaponId" required>
+        {{#each weapons}}
+          <option value="{{this.id}}">{{this.name}}</option>
+        {{/each}}
+      </select>
+    </div>
+    <div>
+      <label>Автор</label>
+      <select name="authorId" required>
+        {{#each users}}
+          <option value="{{this.id}}">{{this.name}} ({{this.email}})</option>
+        {{/each}}
+      </select>
+    </div>
+    <div>
+      <label>Части (JSON)</label>
+      <textarea name="partsJson" rows="5" placeholder='{"upper": "M4 Upper", "lower": "M4 Lower"}'></textarea>
+    </div>
+    <button type="submit">Сохранить</button>
+    <a href="/weapon-builds/admin">Отмена</a>
+  </form>
+</div>
